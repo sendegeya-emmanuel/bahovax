@@ -2,7 +2,6 @@
     --emerald-deep: #004d40;
     --emerald-mid: #00796b;
     --mint-soft: #e0f2f1;
-    --mint-border: #b2dfdb;
     --coral-accent: #e11d48;
     --amber-accent: #d97706;
     --bg-page: #f4f7f6;
@@ -31,8 +30,8 @@ body {
 .top-navbar {
     background: linear-gradient(90deg, var(--emerald-deep), var(--emerald-mid));
     color: #ffffff;
-    padding: 0.85rem 1.25rem;
-    box-shadow: 0 3px 12px rgba(0, 77, 64, 0.2);
+    padding: 0.7rem 1rem;
+    box-shadow: 0 3px 10px rgba(0, 77, 64, 0.18);
     position: sticky;
     top: 0;
     z-index: 30;
@@ -42,44 +41,43 @@ body {
     max-width: 1040px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
 }
 
 .brand-logo {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.55rem;
 }
 
 .logo-icon {
     background: #ffffff;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
     display: grid;
     place-items: center;
-    font-size: 1.3rem;
+    font-size: 1.15rem;
+    flex-shrink: 0;
 }
 
 .brand-title {
     display: block;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 800;
-    letter-spacing: 0.02em;
+    line-height: 1.1;
 }
 
 .brand-sub {
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.68rem;
     opacity: 0.9;
 }
 
 .main-links {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.35rem;
 }
 
@@ -89,7 +87,7 @@ body {
     color: #e0f2f1;
     padding: 0.45rem 0.85rem;
     border-radius: 8px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 700;
     cursor: pointer;
     transition: 0.2s;
@@ -97,7 +95,6 @@ body {
 
 .nav-link:hover {
     background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
 }
 
 .nav-link.active {
@@ -107,17 +104,18 @@ body {
 
 .lang-box {
     display: flex;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 3px;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 2px;
     border-radius: 8px;
+    flex-shrink: 0;
 }
 
 .lang-btn {
     background: transparent;
     border: none;
     color: #ffffff;
-    padding: 0.3rem 0.6rem;
-    font-size: 0.76rem;
+    padding: 0.28rem 0.5rem;
+    font-size: 0.72rem;
     font-weight: 700;
     border-radius: 6px;
     cursor: pointer;
@@ -128,12 +126,12 @@ body {
     color: var(--emerald-deep);
 }
 
-/* PAGE WRAPPER & STYLED CARDS */
+/* PAGE WRAPPER & CARDS */
 .page-wrapper {
     max-width: 1040px;
     width: 100%;
-    margin: 1.5rem auto;
-    padding: 0 1.25rem;
+    margin: 1rem auto;
+    padding: 0 0.9rem;
     flex: 1;
 }
 
@@ -141,15 +139,15 @@ body {
     background: var(--card-bg);
     border-radius: 14px;
     border: 1px solid var(--border-light);
-    box-shadow: 0 4px 14px rgba(16, 42, 38, 0.06);
+    box-shadow: 0 3px 10px rgba(16, 42, 38, 0.05);
     overflow: hidden;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
 }
 
 .card-banner-header {
     background: var(--emerald-deep);
     color: #ffffff;
-    padding: 0.85rem 1.2rem;
+    padding: 0.75rem 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -162,17 +160,17 @@ body {
 }
 
 .card-banner-header h2 {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 700;
 }
 
 .card-body {
-    padding: 1.25rem;
+    padding: 1rem;
 }
 
 .welcome-section .card-body p {
-    font-size: 0.94rem;
-    line-height: 1.65;
+    font-size: 0.86rem;
+    line-height: 1.5;
     color: var(--text-dark);
 }
 
@@ -180,9 +178,9 @@ body {
     background: #fde047;
     color: var(--emerald-deep);
     border: none;
-    padding: 0.4rem 0.85rem;
+    padding: 0.35rem 0.75rem;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 800;
     cursor: pointer;
 }
@@ -195,39 +193,38 @@ body {
     display: block;
 }
 
-/* 2-COLUMN GRID */
 .two-col-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
 }
 
 .pct-badge {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 0.25rem 0.7rem;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 0.2rem 0.65rem;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
 }
 
 .days-badge {
     background: #fef3c7;
     color: #92400e;
-    padding: 0.25rem 0.7rem;
+    padding: 0.2rem 0.65rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 800;
 }
 
 .child-fullname {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: var(--emerald-deep);
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.5rem;
 }
 
 .info-line {
-    font-size: 0.9rem;
-    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.28rem;
     color: var(--text-muted);
 }
 
@@ -237,10 +234,10 @@ body {
 
 .progress-bar-bg {
     background: var(--mint-soft);
-    height: 10px;
+    height: 9px;
     border-radius: 999px;
     overflow: hidden;
-    margin: 0.9rem 0;
+    margin: 0.75rem 0;
 }
 
 .progress-bar-fill {
@@ -252,20 +249,20 @@ body {
 .mini-counters {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+    gap: 0.45rem;
 }
 
 .cnt-pill {
-    padding: 0.55rem 0.4rem;
+    padding: 0.45rem 0.3rem;
     border-radius: 10px;
     text-align: center;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
 }
 
 .cnt-pill strong {
     display: block;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 
 .cnt-pill.green {
@@ -284,61 +281,56 @@ body {
 }
 
 .next-vax-title {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: var(--emerald-deep);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
 }
 
 .next-vax-date {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
 }
 
 .next-vax-desc {
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     color: var(--text-muted);
-    margin-bottom: 1.15rem;
+    margin-bottom: 1rem;
 }
 
 .reminder-buttons {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.5rem;
+}
+
+.btn-whatsapp,
+.btn-sms,
+.btn-outline {
+    padding: 0.7rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
 }
 
 .btn-whatsapp {
     background: #16a34a;
     color: #ffffff;
     border: none;
-    padding: 0.75rem;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
 }
 
 .btn-sms {
     background: #0284c7;
     color: #ffffff;
     border: none;
-    padding: 0.75rem;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
 }
 
 .btn-outline {
     background: var(--mint-soft);
     color: var(--emerald-deep);
     border: 1.5px solid var(--emerald-mid);
-    padding: 0.7rem;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.88rem;
-    cursor: pointer;
 }
 
 /* TIMELINE ROWS */
@@ -346,12 +338,12 @@ body {
     background: #f8fafc;
     border: 1px solid var(--border-light);
     border-radius: 12px;
-    padding: 0.95rem 1rem;
-    margin-bottom: 0.7rem;
+    padding: 0.85rem;
+    margin-bottom: 0.65rem;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 0.75rem;
+    gap: 0.65rem;
 }
 
 .vax-row.done {
@@ -369,34 +361,34 @@ body {
 }
 
 .vax-age {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     font-weight: 800;
     color: var(--emerald-mid);
     text-transform: uppercase;
 }
 
 .vax-name {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 800;
-    margin: 0.15rem 0;
+    margin: 0.1rem 0;
 }
 
 .vax-dt {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 700;
 }
 
 .vax-txt {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: var(--text-muted);
-    margin-top: 0.25rem;
+    margin-top: 0.2rem;
 }
 
 .btn-toggle {
     border: none;
-    padding: 0.5rem 0.75rem;
+    padding: 0.45rem 0.65rem;
     border-radius: 8px;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -422,8 +414,8 @@ body {
     background: #f8fafc;
     border: 1.5px solid var(--border-light);
     border-radius: 12px;
-    padding: 1rem;
-    margin-bottom: 0.7rem;
+    padding: 0.85rem;
+    margin-bottom: 0.65rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -435,23 +427,23 @@ body {
     border-color: var(--emerald-mid);
 }
 
-/* REVIEW SECTION (LIKE YOUR PRODUCT REVIEW CONFIRMATION) */
+/* REVIEW SECTION */
 .review-box {
     max-width: 600px;
     margin: 0 auto;
 }
 
 .rev-intro {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     color: var(--text-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
 }
 
 label {
     display: block;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
     color: var(--text-dark);
 }
 
@@ -459,11 +451,11 @@ input,
 select,
 textarea {
     width: 100%;
-    padding: 0.7rem 0.85rem;
+    padding: 0.65rem 0.8rem;
     border: 1.5px solid var(--border-light);
     border-radius: 10px;
-    font-size: 0.94rem;
-    margin-bottom: 0.9rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
     background: #ffffff;
 }
 
@@ -472,31 +464,31 @@ textarea {
     background: var(--emerald-deep);
     color: #ffffff;
     border: none;
-    padding: 0.85rem;
+    padding: 0.8rem;
     border-radius: 10px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 700;
     cursor: pointer;
 }
 
 .confirm-panel {
     text-align: center;
-    padding: 1rem 0.5rem;
+    padding: 0.85rem 0.5rem;
 }
 
 .confirm-panel h3 {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     color: var(--emerald-deep);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.3rem;
 }
 
 .counter-box {
     background: var(--mint-soft);
     border-left: 4px solid var(--emerald-deep);
-    padding: 0.9rem;
+    padding: 0.8rem;
     border-radius: 10px;
     font-weight: 800;
-    margin: 1rem 0;
+    margin: 0.85rem 0;
 }
 
 .hidden {
@@ -508,9 +500,9 @@ textarea {
     background: var(--emerald-deep);
     color: #ffffff;
     text-align: center;
-    padding: 1.15rem 1rem;
-    font-size: 0.85rem;
-    line-height: 1.6;
+    padding: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
     margin-top: auto;
 }
 
@@ -531,7 +523,6 @@ textarea {
     max-width: 480px;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
 .btn-close-x {
@@ -548,13 +539,49 @@ textarea {
 .form-row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    gap: 0.65rem;
 }
 
+/* MOBILE BOTTOM TAB BAR (LIKE NATIVE PHONE APP) */
 @media (max-width: 720px) {
 
     .two-col-grid,
     .form-row-2 {
         grid-template-columns: 1fr;
+    }
+
+    .main-links {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-top: 1px solid var(--border-light);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 0.35rem 0.2rem;
+        box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.08);
+        z-index: 40;
+    }
+
+    .nav-link {
+        color: var(--text-muted);
+        font-size: 0.72rem;
+        padding: 0.55rem 0.2rem;
+        border-radius: 8px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nav-link.active {
+        background: var(--mint-soft);
+        color: var(--emerald-deep);
+        font-weight: 800;
+    }
+
+    body {
+        padding-bottom: 62px;
     }
 }
