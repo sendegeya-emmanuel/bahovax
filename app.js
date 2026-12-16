@@ -17,7 +17,7 @@ const TEXT = {
         wTitle: "Kaze kuri plateforme BahoVax",
         btnTop: "+ Umwana",
         hideTxt: "Hisha Ubutumwa ▴", showTxt: "Soma Ubutumwa ▾",
-        wMsg: "Kaze kuri plateforme <strong>BahoVax</strong>! Muvyeyi, wibuke gucandagisha abana hakiri kare kugira ngo bakure bafise ubuzima bwiza, kandi ko ubuzima bw'umwana ari inkingi y'iterambere ry'igihugu.",
+        wMsg: "Kaze kuri plateforme <strong>BahoVax</strong>! Muvyeyi, wibuke gucandagisha abana hakiri kare kugira ngo bakure bafise ubuzima bwiza, kandi ko ubuzima bw'umwana ari inkingi y'iterambere ry'igihugu. Nk'uko tubisabwa n'abajejwe amagara y'abantu, umwana acandagishijwe kare akamara inkingo aragira ubuzima bwiza.",
         profTitle: "Umwirondoro w'Umwana",
         dobLbl: "Itariki y'amavuko:", addrLbl: "Ahaba:", phoneLbl: "Telefone:",
         doneLbl: "Zatewe", soonLbl: "Zisigaye", lateLbl: "Zarenze",
@@ -26,16 +26,17 @@ const TEXT = {
         btnWa: "Kwibutsa kuri WhatsApp", btnSms: "Canke wibutse kuri SMS →", btnCard: "Reba ikarita yose",
         cardTitle: "Ikarita y'Inkingo (PEV Burundi)",
         kidsTitle: "Abana Bandikishijwe",
+        revHeader: "Ibitekerezo vy'Abavyeyi",
         stDone: "✓ Rwatewe", stSoon: "⏳ Ruregereje", stLate: "⚠️ Rwararenze",
-        daysTxt: (d) => (d === 0 ? "Ni uyuhe munsi!" : d > 0 ? "Hasigaye iminsi " + d : "Hashize iminsi " + Math.abs(d))
+        daysTxt: (d) => (d === 0 ? "Ni uyu munsi!" : d > 0 ? "Hasigaye iminsi " + d : "Hashize iminsi " + Math.abs(d))
     },
     fr: {
         sub: "Vaccins à temps • Enfants en bonne santé",
         navHome: "Accueil", navCard: "Vaccins", navKids: "Enfants", navRev: "Avis",
         wTitle: "Bienvenue sur BahoVax",
         btnTop: "+ Enfant",
-        hideTxt: "Masquer ▴", showTxt: "Lire ▾",
-        wMsg: "Bienvenue sur la plateforme <strong>BahoVax</strong> ! Cher parent, pensez à faire vacciner vos enfants tôt afin qu'ils grandissent en bonne santé.",
+        hideTxt: "Masquer le message ▴", showTxt: "Lire le message ▾",
+        wMsg: "Bienvenue sur la plateforme <strong>BahoVax</strong> ! Cher parent, pensez à faire vacciner vos enfants tôt afin qu'ils grandissent en bonne santé, car la santé de l'enfant est le pilier du développement du pays.",
         profTitle: "Profil de l'Enfant",
         dobLbl: "Date de naissance :", addrLbl: "Adresse :", phoneLbl: "Téléphone :",
         doneLbl: "Faits", soonLbl: "À venir", lateLbl: "En retard",
@@ -44,6 +45,7 @@ const TEXT = {
         btnWa: "Rappel WhatsApp", btnSms: "Ou rappeler par SMS →", btnCard: "Voir carnet complet",
         cardTitle: "Carnet Vaccinal (PEV Burundi)",
         kidsTitle: "Enfants Enregistrés",
+        revHeader: "Avis des Parents",
         stDone: "✓ Fait", stSoon: "⏳ À venir", stLate: "⚠️ En retard",
         daysTxt: (d) => (d === 0 ? "Aujourd'hui !" : d > 0 ? "Dans " + d + " jours" : "Retard de " + Math.abs(d) + " j")
     },
@@ -52,8 +54,8 @@ const TEXT = {
         navHome: "Home", navCard: "Vaccines", navKids: "Children", navRev: "Feedback",
         wTitle: "Welcome to BahoVax",
         btnTop: "+ Child",
-        hideTxt: "Hide ▴", showTxt: "Read ▾",
-        wMsg: "Welcome to the <strong>BahoVax</strong> platform! Dear parent, remember to vaccinate your children early so they grow up healthy.",
+        hideTxt: "Hide Message ▴", showTxt: "Read Message ▾",
+        wMsg: "Welcome to the <strong>BahoVax</strong> platform! Dear parent, remember to vaccinate your children early so they grow up healthy, as a child's health is the cornerstone of national development.",
         profTitle: "Child Profile",
         dobLbl: "Date of Birth:", addrLbl: "Address:", phoneLbl: "Phone:",
         doneLbl: "Done", soonLbl: "Upcoming", lateLbl: "Overdue",
@@ -62,6 +64,7 @@ const TEXT = {
         btnWa: "WhatsApp Reminder", btnSms: "Or remind via SMS →", btnCard: "View Full Card",
         cardTitle: "Immunization Card (PEV Burundi)",
         kidsTitle: "Registered Children",
+        revHeader: "Parent Feedback",
         stDone: "✓ Done", stSoon: "⏳ Upcoming", stLate: "⚠️ Overdue",
         daysTxt: (d) => (d === 0 ? "Due Today!" : d > 0 ? "In " + d + " days" : Math.abs(d) + " days overdue")
     }
@@ -155,6 +158,7 @@ function renderAll() {
     setTxt("btn-go-card", t.btnCard);
     setTxt("card-title", t.cardTitle);
     setTxt("kids-title", t.kidsTitle);
+    setTxt("rev-header", t.revHeader);
 
     updateWelcomeState();
     document.querySelectorAll(".lang-btn").forEach((b) => {
@@ -251,7 +255,7 @@ function renderAll() {
         if (badgeEl) badgeEl.classList.remove("urgent");
     }
     const reminderMsg = nextItem
-        ? "BahoVax Burundi: Muraho muvyeyi! Wibuke ko umwana " + fullName + " afite urukingo rwa " + nextItem.vax + " ku wa " + fmtDate(nextItem.dt) + "."
+        ? "BahoVax Burundi: Muraho muvyeyi! Wibuke ko umwana " + fullName + " (" + (kid.address || "Bujumbura") + ") afite urukingo rwa " + nextItem.vax + " ku wa " + fmtDate(nextItem.dt) + "."
         : "BahoVax Burundi: Muraho muvyeyi! Umwana " + fullName + " yarahejeje inkingo zose za PEV Burundi!";
     const cleanPhone = (kid.phone || "").replace(/[^0-9+]/g, "");
     const waNumber = cleanPhone.replace("+", "");
@@ -272,10 +276,20 @@ function renderAll() {
             const kPct = Math.round((k.done.length / PEV_BURUNDI.length) * 100);
             const card = document.createElement("div");
             card.className = "kid-card" + (k.id === activeId ? " active" : "");
-            card.innerHTML =
-                '' + k.nom + ' ' + (k.prenom || '') + '' +
-                '' + fmtDate(new Date(k.dob + "T00:00:00")) + ' • ' + (k.address || '') + '' +
-                '' + kPct + '%';
+            const infoBox = document.createElement("div");
+            const titleEl = document.createElement("strong");
+            titleEl.textContent = k.nom + " " + (k.prenom || "");
+            const subEl = document.createElement("div");
+            subEl.style.fontSize = "0.82rem";
+            subEl.style.color = "#1e293b";
+            subEl.textContent = fmtDate(new Date(k.dob + "T00:00:00")) + " • " + (k.address || "-") + " • " + (k.phone || "-");
+            infoBox.appendChild(titleEl);
+            infoBox.appendChild(subEl);
+            const pctEl = document.createElement("strong");
+            pctEl.style.color = "#003d33";
+            pctEl.textContent = kPct + "%";
+            card.appendChild(infoBox);
+            card.appendChild(pctEl);
             card.onclick = () => {
                 activeId = k.id;
                 renderAll();
@@ -311,7 +325,7 @@ const kidForm = document.getElementById("kid-form");
 if (kidForm) {
     kidForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const nomEl = document.getElementById("in-nom") || document.getElementById("in-name");
+        const nomEl = document.getElementById("in-nom");
         const prenomEl = document.getElementById("in-prenom");
         const addrEl = document.getElementById("in-address");
         const dobEl = document.getElementById("in-dob");
@@ -323,7 +337,7 @@ if (kidForm) {
             address: addrEl ? addrEl.value.trim() : "",
             dob: dobEl ? dobEl.value : "2026-01-01",
             phone: phoneEl ? phoneEl.value.trim() : "",
-            done: new Array()
+            done: []
         };
         kids.unshift(newKid);
         activeId = newKid.id;
