@@ -13,7 +13,11 @@ const PEV_BURUNDI = [
 const TEXT = {
     rn: {
         sub: "Urukingo ku gihe • Ubuzima bwiza",
-        navHome: "Ahabanza", navCard: "Inkingo", navKids: "Abana", navRev: "Ibitekerezo",
+        sub: "Urukingo ku gihe • Ubuzima bwiza",
+        navHome: "Ahatangura",
+        navCard: "Urucanco",
+        navKids: "Abana",
+        navRev: "Ivyiyumviro",
         wTitle: "Kaze kuri plateforme BahoVax",
         btnTop: "+ Umwana",
         hideTxt: "Hisha Ubutumwa ▴", showTxt: "Soma Ubutumwa ▾",
