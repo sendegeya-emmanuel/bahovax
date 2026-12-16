@@ -4,47 +4,87 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#004d40" />
-    <title>BahoVax Burundi 🇧🇮 | Ubuzima bw'Umwana</title>
+    <meta name="theme-color" content="#003d33" />
+    <title>BahoVax Burundi | Ubuzima bw'Umwana</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <!-- TOP NAVIGATION BAR (LIKE YOUR PORTFOLIO / TEMPLE ALBUM) -->
+    <!-- TOP NAVIGATION BAR -->
     <header class="top-navbar">
         <div class="nav-container">
             <div class="brand-logo">
-                <span class="logo-icon">💉</span>
+                <div class="logo-svg" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003d33" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m18 2 4 4" />
+                        <path d="m17 7 3-3" />
+                        <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+                        <path d="m9 11 4 4" />
+                        <path d="m5 19-3 3" />
+                        <path d="m14 4 6 6" />
+                    </svg>
+                </div>
                 <div>
-                    <span class="brand-title">BahoVax 🇧🇮</span>
+                    <div class="brand-row">
+                        <span class="brand-title">BahoVax</span>
+                        <span class="country-pill">BURUNDI</span>
+                    </div>
                     <span class="brand-sub" id="top-sub">Urukingo ku gihe • Ubuzima bwiza</span>
                 </div>
             </div>
 
-            <nav class="main-links">
-                <button type="button" class="nav-link active" data-view="view-home" id="nav-home">Ahabanza</button>
-                <button type="button" class="nav-link" data-view="view-card" id="nav-card">Ikarita y'Inkingo</button>
-                <button type="button" class="nav-link" data-view="view-children" id="nav-children">Abana</button>
-                <button type="button" class="nav-link" data-view="view-review" id="nav-review">Ibitekerezo</button>
+            <!-- NAVIGATION (TOP ON DESKTOP, CRISP SVG BOTTOM BAR ON MOBILE) -->
+            <nav class="main-links" aria-label="Primary Navigation">
+                <button type="button" class="nav-link active" data-view="view-home">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" />
+                    </svg>
+                    <span id="nav-home">Ahabanza</span>
+                </button>
+                <button type="button" class="nav-link" data-view="view-card">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <rect x="4" y="3" width="16" height="18" rx="2" />
+                        <path d="M8 8h8M8 12h8M8 16h5" />
+                    </svg>
+                    <span id="nav-card">Inkingo</span>
+                </button>
+                <button type="button" class="nav-link" data-view="view-children">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
+                    </svg>
+                    <span id="nav-children">Abana</span>
+                </button>
+                <button type="button" class="nav-link" data-view="view-review">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    <span id="nav-review">Isuzuma</span>
+                </button>
             </nav>
 
             <div class="lang-box">
-                <button type="button" class="lang-btn active" data-lang="rn">Kirundi</button>
-                <button type="button" class="lang-btn" data-lang="fr">Français</button>
-                <button type="button" class="lang-btn" data-lang="en">English</button>
+                <button type="button" class="lang-btn active" data-lang="rn">RN</button>
+                <button type="button" class="lang-btn" data-lang="fr">FR</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
             </div>
         </div>
     </header>
 
     <main class="page-wrapper">
-        <!-- WELCOME BANNER CARD (CARD HEADER STYLE LIKE YOUR WORK) -->
+        <!-- COLLAPSIBLE WELCOME BANNER -->
         <section class="styled-card welcome-section">
             <div class="card-banner-header">
-                <h2 id="welcome-title">🇧🇮 Kaze kuri plateforme BahoVax</h2>
-                <button type="button" class="btn-header-action" id="btn-open-modal">+ Kandikisha Umwana</button>
+                <h2 id="welcome-title">Kaze kuri plateforme BahoVax</h2>
+                <div class="header-actions-group">
+                    <button type="button" class="btn-toggle-welcome" id="btn-toggle-welcome">Hisha ▴</button>
+                    <button type="button" class="btn-header-action" id="btn-open-modal">+ Umwana</button>
+                </div>
             </div>
-            <div class="card-body">
+            <div class="card-body" id="welcome-body">
                 <p id="welcome-msg">
                     Kaze kuri plateforme <strong>BahoVax</strong>! Muvyeyi, wibuke gucandagisha abana hakiri kare kugira
                     ngo bakure bafise ubuzima bwiza, kandi ko ubuzima bw'umwana ari inkingi y'iterambere ry'igihugu.
@@ -54,13 +94,32 @@
             </div>
         </section>
 
-        <!-- VIEW 1: AHABANZA (2-COLUMN GRID LIKE YOUR PORTFOLIO + WEATHER CARD) -->
+        <!-- VIEW 1: AHABANZA (NEXT VACCINE FIRST FOR HIGH VISUAL HIERARCHY) -->
         <section id="view-home" class="view-panel active">
             <div class="two-col-grid">
-                <!-- LEFT CARD: CHILD PROFILE & PROGRESS -->
+                <!-- PRIMARY ACTION CARD: NEXT VACCINE REMINDER -->
+                <div class="styled-card priority-card">
+                    <div class="card-banner-header accent-header">
+                        <h2 id="rem-card-title">Urukingo Rukurikiraho</h2>
+                        <span class="days-badge" id="rem-countdown">—</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="next-vax-title" id="rem-title">—</h3>
+                        <p class="next-vax-date" id="rem-date">—</p>
+                        <p class="next-vax-desc" id="rem-desc">—</p>
+
+                        <div class="reminder-buttons">
+                            <button type="button" class="btn-whatsapp" id="btn-wa">Kwibutsa kuri WhatsApp</button>
+                            <button type="button" class="btn-sms" id="btn-sms">Kwibutsa kuri SMS</button>
+                            <button type="button" class="btn-outline" id="btn-go-card">Reba ikarita yose</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECONDARY CARD: CHILD PROFILE & PROGRESS -->
                 <div class="styled-card">
                     <div class="card-banner-header">
-                        <h2 id="profile-card-title">👶 Umwirondoro w'Umwana</h2>
+                        <h2 id="profile-card-title">Umwirondoro w'Umwana</h2>
                         <span class="pct-badge" id="hero-pct">0%</span>
                     </div>
                     <div class="card-body">
@@ -86,33 +145,14 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- RIGHT CARD: NEXT VACCINE REMINDER (SINGLE FOCUS OPTION) -->
-                <div class="styled-card">
-                    <div class="card-banner-header accent-header">
-                        <h2 id="rem-card-title">⏰ Urukingo Rukurikiraho</h2>
-                        <span class="days-badge" id="rem-countdown">—</span>
-                    </div>
-                    <div class="card-body">
-                        <h3 class="next-vax-title" id="rem-title">—</h3>
-                        <p class="next-vax-date" id="rem-date">—</p>
-                        <p class="next-vax-desc" id="rem-desc">—</p>
-
-                        <div class="reminder-buttons">
-                            <button type="button" class="btn-whatsapp" id="btn-wa">📲 Kwibutsa kuri WhatsApp</button>
-                            <button type="button" class="btn-sms" id="btn-sms">💬 Kwibutsa kuri SMS</button>
-                            <button type="button" class="btn-outline" id="btn-go-card">📋 Reba ikarita yose</button>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- VIEW 2: IKARITA Y'INKINGO (PEV BURUNDI) -->
+        <!-- VIEW 2: IKARITA Y'INKINGO -->
         <section id="view-card" class="view-panel">
             <div class="styled-card">
                 <div class="card-banner-header">
-                    <h2 id="card-title">📋 Ikarita y'Inkingo (PEV Burundi)</h2>
+                    <h2 id="card-title">Ikarita y'Inkingo (PEV Burundi)</h2>
                     <span class="pct-badge" id="card-child-name">Keza Inès</span>
                 </div>
                 <div class="card-body" id="timeline-box"></div>
@@ -123,18 +163,18 @@
         <section id="view-children" class="view-panel">
             <div class="styled-card">
                 <div class="card-banner-header">
-                    <h2 id="kids-title">👶 Abana Bandikishijwe</h2>
+                    <h2 id="kids-title">Abana Bandikishijwe</h2>
                     <button type="button" class="btn-header-action" id="btn-open-modal-2">+ Umwana Mushya</button>
                 </div>
                 <div class="card-body" id="kids-list"></div>
             </div>
         </section>
 
-        <!-- VIEW 4: IBITEKEREZO & ISUZUMA (LIKE YOUR PRODUCT REVIEW CONFIRMATION) -->
+        <!-- VIEW 4: IBITEKEREZO & ISUZUMA -->
         <section id="view-review" class="view-panel">
             <div class="styled-card review-box">
                 <div class="card-banner-header">
-                    <h2 id="rev-header">⭐ Isuzuma ry'Abavyeyi (Parent Feedback)</h2>
+                    <h2 id="rev-header">Isuzuma ry'Abavyeyi (Feedback)</h2>
                 </div>
                 <div class="card-body">
                     <div id="review-form-wrap">
@@ -146,9 +186,9 @@
                         <label for="rev-rating" id="lbl-rev-rating">Urashima iyi plateforme ku rugero rungana
                             gute?</label>
                         <select id="rev-rating">
-                            <option value="5">⭐⭐⭐⭐⭐ (5/5 - Birafasha cane)</option>
-                            <option value="4">⭐⭐⭐⭐ (4/5 - Ni vyiza)</option>
-                            <option value="3">⭐⭐⭐ (3/5 - Biragerageje)</option>
+                            <option value="5">5/5 - Birafasha cane</option>
+                            <option value="4">4/5 - Ni vyiza</option>
+                            <option value="3">3/5 - Biragerageje</option>
                         </select>
 
                         <label for="rev-comment" id="lbl-rev-comment">Igitekerezo cawe</label>
@@ -170,10 +210,9 @@
         </section>
     </main>
 
-    <!-- FOOTER (LIKE YOUR PORTFOLIO & PRODUCT REVIEW FOOTER) -->
+    <!-- FOOTER -->
     <footer class="main-footer">
-        <p>©2026 🇧🇮 Emmanuel Sendegeya 🇧🇮</p>
-        <p>Bujumbura, Burundi</p>
+        <p>©2026 Emmanuel Sendegeya • Bujumbura, Burundi</p>
         <p id="last-mod">Last Modification: 16/12/2026</p>
     </footer>
 
@@ -196,21 +235,7 @@
                     </div>
                 </div>
 
-                <label for="in-address" id="lbl-address">Ahaba (Komine / Umusozi / Karitsiye)</label>
-                <input type="text" id="in-address" placeholder="Urugero: Bujumbura - Kamenge" required />
-
-                <label for="in-dob" id="lbl-dob">Itariki y'amavuko y'umwana</label>
-                <input type="date" id="in-dob" required />
-
-                <label for="in-phone" id="lbl-phone">Nimero ya Telefone (WhatsApp / SMS)</label>
-                <input type="tel" id="in-phone" placeholder="Urugero: +257 79 000 000" required />
-
-                <button type="submit" class="btn-primary-full" id="btn-save">Bika Umwana →</button>
-            </form>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
+                <script src="app.js"></script>
 </body>
 
 </html>
