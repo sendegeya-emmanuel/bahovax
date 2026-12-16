@@ -262,6 +262,11 @@ body {
     font-weight: 800;
 }
 
+.days-badge.urgent {
+    background: #be123c;
+    color: #ffffff;
+}
+
 .child-fullname {
     font-size: 1.25rem;
     color: var(--emerald-deep);
@@ -353,7 +358,6 @@ body {
 }
 
 .btn-whatsapp,
-.btn-sms,
 .btn-outline {
     padding: 0.75rem;
     border-radius: 10px;
@@ -368,10 +372,16 @@ body {
     border: none;
 }
 
-.btn-sms {
-    background: #0369a1;
-    color: #ffffff;
+.btn-sms-link {
+    background: transparent;
     border: none;
+    color: #0369a1;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: underline;
+    padding: 0.35rem;
+    cursor: pointer;
+    text-align: center;
 }
 
 .btn-outline {
